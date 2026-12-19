@@ -1,0 +1,24 @@
+name: Update AXIS
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: axis-tap
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check both published Mac clients
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash update.sh
+      - name: Publish changes
+        run: |
+          git diff --exit-code --quiet Formula/axis.rb && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update AXIS to $TAG" Formula/axis.rb
+          git push origin HEAD:main

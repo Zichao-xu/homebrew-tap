@@ -4,6 +4,8 @@ class Axis < Formula
   version "21"
   license "MIT"
 
+  depends_on :macos
+
   on_macos do
     on_arm do
       url "https://github.com/Zichao-xu/AXIS/releases/download/v#{version}/axis-darwin-arm64.zip"
@@ -15,8 +17,6 @@ class Axis < Formula
       sha256 "5990e6d2516ad44240a09060791363fe76af8682b3c00679274003b65bae04d6"
     end
   end
-
-  depends_on :macos
 
   def install
     libexec.install "axis", "axis-tun", "lib"
