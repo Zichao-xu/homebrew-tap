@@ -1,7 +1,7 @@
 class Axis < Formula
   desc "Encrypted tunnels and private mesh networking"
   homepage "https://github.com/Zichao-xu/AXIS"
-  version "27"
+  version "28"
   license "MIT"
 
   depends_on :macos
@@ -9,12 +9,12 @@ class Axis < Formula
   on_macos do
     on_arm do
       url "https://github.com/Zichao-xu/AXIS/releases/download/v#{version}/axis-darwin-arm64.zip"
-      sha256 "1971d0a2e4e6f103d3377d00aa45c8ebd631ade0e0d01f269e090355f1f504f3"
+      sha256 "461483b99e4912ad909dc42672106aa1346b1d6a482239cc164aefc87d3f500c"
     end
 
     on_intel do
       url "https://github.com/Zichao-xu/AXIS/releases/download/v#{version}/axis-darwin-amd64.zip"
-      sha256 "5a98ba52f7365fee7573f3eeae8a0f4aba04b39a6f4b427febb5869444b48cbc"
+      sha256 "f378f7b8beb0e78f5820ab494cd7a921ddd238f9476b67b381f6c9ad3a5dc3ef"
     end
   end
 
