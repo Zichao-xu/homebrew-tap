@@ -1,4 +1,4 @@
-name: Update AXIS
+name: Update Xtrim
 on:
   schedule:
     - cron: '17 * * * *'
@@ -17,8 +17,8 @@ jobs:
         run: bash update.sh
       - name: Publish changes
         run: |
-          git diff --exit-code --quiet Formula/axis.rb && exit 0
+          git diff --exit-code --quiet Formula/xtrim.rb && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Update AXIS to $TAG" Formula/axis.rb
+          git commit -m "Update Xtrim to $TAG" Formula/xtrim.rb
           git push origin HEAD:main

@@ -4,6 +4,8 @@ class Axis < Formula
   version "29"
   license "MIT"
 
+  deprecate! date: "2026-12-25", because: "moved to Xtrim", replacement_formula: "zichao-xu/tap/xtrim"
+
   depends_on :macos
 
   on_macos do
